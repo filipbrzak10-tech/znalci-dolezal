@@ -1,0 +1,326 @@
+---
+import { firma, sluzby, cenik, postup, clenstvi, dotazy } from "../firma.js";
+// Texty, kontakty a ceník se upravují v src/firma.js
+const mapaOdkaz = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(firma.adresa + ", " + firma.mesto)}`;
+const mapa = `https://www.google.com/maps?q=${encodeURIComponent(firma.adresa + ", Praha 4")}&output=embed`;
+const roky = new Date().getFullYear() - Number(firma.odRoku);
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{firma.nazev} | Znalecké posudky a odhady nemovitostí, Praha</title>
+  <meta name="description" content={`Znalecké posudky staveb, odhady cen nemovitostí, vady a poruchy staveb. ${firma.osoba}, Praha 4. Volejte ${firma.telefon}.`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#" class="brand"><span class="logo" aria-hidden="true">Z</span><span class="bt"><b>{firma.zkratka}</b><small>znalecká a inženýrská kancelář</small></span></a>
+    <nav class="links"><a href="#sluzby">Služby</a><a href="#cenik">Ceník</a><a href="#postup">Postup</a><a href="#dotazy">Dotazy</a></nav>
+    <a href="#kontakt" class="btn sm">Kontakt</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag reveal">Praha a okolí · zkušenosti od roku {firma.odRoku}</p>
+      <h1 class="reveal">Nezávislý pohled<br /><em>na Vaši stavbu.</em></h1>
+      <p class="lead reveal">Znalecké posudky staveb, odhady cen nemovitostí a posouzení vad a poruch. Diskrétně, srozumitelně a s více než {roky} lety praxe.</p>
+      <div class="actions reveal">
+        <a class="btn big" href="#kontakt">Poptat posudek</a>
+        <a class="btn ghost big" href={`tel:${firma.telefonOdkaz}`}>{firma.telefon}</a>
+      </div>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="paper">
+        <div class="ph"><span>ZNALECKÝ POSUDEK</span><span>č. 2026/014</span></div>
+        <svg class="plan" viewBox="0 0 300 180" fill="none">
+          <path class="draw" d="M20 20 H280 V160 H20 Z M20 90 H140 V160 M140 20 V60 M200 90 H280 M200 90 V160 M80 90 V120" />
+          <path class="draw d2" d="M140 60 A30 30 0 0 1 170 90" />
+          <circle class="mark" cx="230" cy="55" r="16" />
+          <path class="mark" d="M222 55 l6 6 l11 -12" />
+        </svg>
+        <div class="lines"><i></i><i></i><i style="width:70%"></i><i></i><i style="width:45%"></i></div>
+        <div class="sum"><span>Obvyklá cena</span><b>4 850 000 Kč</b></div>
+        <div class="stamp">ZNALEC<br /><small>od {firma.odRoku}</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="members">
+    <span>Členství:</span>
+    {clenstvi.map((c) => <b>{c}</b>)}
+  </section>
+
+  <section id="sluzby" class="sec">
+    <div class="head reveal">
+      <p class="kicker">Služby</p>
+      <h2>S čím Vám pomůžeme.</h2>
+    </div>
+    <div class="grid">
+      {sluzby.map((s, i) => (
+        <article class="card reveal">
+          <span class="no">{["I", "II", "III", "IV", "V", "VI"][i]}</span>
+          <h3>{s.nazev}</h3>
+          <p>{s.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote class="reveal">„Specializujeme se na spory mezi investory a dodavateli. Rozhoduje u nás nezávislost, diskrétnost a <em>individuální přístup</em>.“</blockquote>
+    <p class="reveal">{firma.osoba}, znalec</p>
+  </section>
+
+  <section id="cenik" class="sec">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">Ceník</p>
+        <h2>Cenu znáte <em>předem.</em></h2>
+        <p class="muted">Cena závisí na typu nemovitosti, účelu posudku a rozsahu podkladů. Napište nám a pošleme Vám přesnou nabídku.</p>
+        <a class="btn" href="#kontakt">Chci nabídku</a>
+      </div>
+      <div class="price reveal">
+        {cenik.map((c) => (
+          <div class="row"><span>{c.polozka}</span><i></i><b>{c.cena}</b></div>
+        ))}
+        <p class="pnote">Ceny jsou orientační. Konečnou cenu sdělíme před zahájením práce.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="postup" class="sec alt">
+    <div class="in">
+      <div class="head reveal">
+        <p class="kicker">Postup</p>
+        <h2>Jak to probíhá.</h2>
+      </div>
+      <ol class="steps">
+        {postup.map((k, i) => (
+          <li class="reveal"><span class="num">0{i + 1}</span><h3>{k.nazev}</h3><p>{k.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="dotazy" class="sec narrow">
+    <div class="head reveal">
+      <p class="kicker">Časté dotazy</p>
+      <h2>Na co se klienti ptají.</h2>
+    </div>
+    <div class="faq">
+      {dotazy.map((d) => (
+        <details class="reveal"><summary>{d.otazka}<span class="plus"></span></summary><p>{d.odpoved}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <div class="c-left reveal">
+      <p class="kicker">Kontakt</p>
+      <h2>Popište nám,<br /><em>co potřebujete.</em></h2>
+      <a class="bigphone" href={`tel:${firma.telefonOdkaz}`}>{firma.telefon}</a>
+      <ul class="cinfo">
+        <li><span>Znalec</span>{firma.osoba}</li>
+        <li><span>Kancelář</span><a href={`tel:${firma.pevnaOdkaz}`}>{firma.pevna}</a></li>
+        <li><span>E-mail</span><a href={`mailto:${firma.email}`}>{firma.email}</a></li>
+        <li><span>Adresa</span><a href={mapaOdkaz} target="_blank" rel="noopener">{firma.adresa}, {firma.mesto}</a></li>
+      </ul>
+      <iframe class="map" src={mapa} loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <form class="form reveal" action={`https://formsubmit.co/${firma.email}`} method="POST">
+      <input type="hidden" name="_subject" value="Nová poptávka z webu Znalci.com" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <p class="flabel">Co potřebujete?</p>
+      <div class="chips">
+        {["Odhad ceny nemovitosti", "Znalecký posudek", "Vady a reklamace", "Prohlídka před koupí", "Jiné"].map((c, i) => (
+          <label class="chip"><input type="radio" name="sluzba" value={c} checked={i === 0} /><span>{c}</span></label>
+        ))}
+      </div>
+      <p class="flabel">K jakému účelu?</p>
+      <div class="chips">
+        {["Banka / hypotéka", "Dědictví / darování", "Soud / spor", "Koupě / prodej"].map((c) => (
+          <label class="chip"><input type="checkbox" name="ucel" value={c} /><span>{c}</span></label>
+        ))}
+      </div>
+      <label class="fl"><input name="jmeno" required placeholder=" " autocomplete="name" /><span>Jméno</span></label>
+      <div class="two">
+        <label class="fl"><input name="telefon" type="tel" required placeholder=" " autocomplete="tel" /><span>Telefon</span></label>
+        <label class="fl"><input name="email" type="email" placeholder=" " autocomplete="email" /><span>E-mail</span></label>
+      </div>
+      <label class="fl"><input name="nemovitost" placeholder=" " /><span>Nemovitost a obec (např. byt 3+1, Praha 4)</span></label>
+      <label class="fl"><textarea name="zprava" rows="3" placeholder=" "></textarea><span>Popis situace</span></label>
+      <button class="btn full big" type="submit">Odeslat poptávku</button>
+      <p class="note">Nezávazně a důvěrně. Ozveme se s cenou a termínem.</p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <span>© {new Date().getFullYear()} {firma.sro} · IČO {firma.ico}</span>
+    <span>{firma.adresa}, {firma.mesto}</span>
+  </footer>
+
+  <a class="fab" href={`tel:${firma.telefonOdkaz}`}>Zavolat {firma.telefon}</a>
+
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root{--bg:#f6f3ec;--bg2:#ece7dc;--card:#fffdf8;--navy:#14253d;--navy2:#1f3a5f;--brass:#a8834a;--ink:#1a1f27;--muted:#646b75;--line:rgba(20,37,61,.13);--head:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;color:var(--navy)}
+  h2{font-size:clamp(2.4rem,5vw,4rem)}
+  h3{font-size:1.6rem;margin-bottom:8px}
+  em{font-style:italic;color:var(--brass)}
+  .muted{color:var(--muted);margin:18px 0 28px;max-width:440px}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.draw,.mark,.stamp{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+
+  .nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;background:rgba(246,243,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#f6f3ec;font:italic 1.5rem var(--head)}
+  .bt{display:flex;flex-direction:column;line-height:1.15}
+  .bt b{font:400 1.45rem var(--head);color:var(--navy)}
+  .bt small{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .links{display:flex;gap:28px;font-weight:500;font-size:.95rem;color:var(--muted)}
+  .links a:hover{color:var(--navy)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;font:600 1rem var(--sans);padding:13px 24px;border-radius:4px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--navy2);transform:translateY(-1px)}
+  .btn.sm{padding:9px 18px;font-size:.9rem}
+  .btn.big{padding:17px 30px;font-size:1.02rem}
+  .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+  .btn.ghost:hover{background:var(--navy);color:#fff}
+  .btn.full{width:100%}
+
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding:80px 5vw 90px;max-width:1400px;margin:0 auto}
+  .tag{display:inline-block;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--brass);margin-bottom:26px;padding-bottom:8px;border-bottom:1px solid var(--brass)}
+  .hero h1{font-size:clamp(3.2rem,7vw,6.4rem);margin-bottom:26px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:520px;margin-bottom:36px}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  .hero-art{position:relative;height:500px;display:grid;place-items:center;background:var(--navy);border-radius:6px;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+  .paper{position:relative;width:min(380px,82%);background:var(--card);border-radius:3px;padding:26px 28px 30px;box-shadow:0 40px 60px rgba(0,0,0,.4),12px 12px 0 -2px #e4ddcd;transform:rotate(-2.5deg)}
+  .ph{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.12em;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:16px}
+  .ph span:last-child{color:var(--muted);font-weight:500}
+  .plan{width:100%;height:auto;margin-bottom:14px}
+  .draw{stroke:var(--navy2);stroke-width:2;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3s ease forwards .4s}
+  .d2{stroke-dasharray:4 4;stroke-dashoffset:0;opacity:0;animation:fade .6s forwards 2.8s}
+  .mark{stroke:#b23a2e;stroke-width:2.5;stroke-linecap:round;opacity:0;animation:fade .5s forwards 3.2s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+  .lines{display:grid;gap:8px;margin-bottom:18px}
+  .lines i{display:block;height:6px;background:#e7e1d3;border-radius:3px}
+  .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+  .sum span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .sum b{font:400 1.6rem var(--head);color:var(--navy)}
+  .stamp{position:absolute;right:-18px;bottom:52px;width:96px;height:96px;border-radius:50%;border:3px double var(--brass);color:var(--brass);display:grid;place-items:center;text-align:center;font:700 .8rem/1.1 var(--sans);letter-spacing:.12em;transform:rotate(-14deg) scale(1.6);opacity:0;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) forwards 3.6s;background:rgba(255,253,248,.6)}
+  .stamp small{font-weight:500;font-size:.62rem}
+  @keyframes stamp{to{opacity:.9;transform:rotate(-14deg) scale(1)}}
+
+  .members{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 40px;padding:26px 5vw;border-block:1px solid var(--line);background:var(--card);font-size:.9rem}
+  .members span{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+  .members b{font:400 1.25rem var(--head);color:var(--navy)}
+
+  .sec{padding:110px 5vw;max-width:1400px;margin:0 auto}
+  .sec.alt{max-width:none;background:var(--navy);color:#e9edf3}
+  .sec.alt h2,.sec.alt h3{color:#fff}
+  .sec.alt .in{max-width:1400px;margin:0 auto}
+  .narrow{max-width:960px}
+  .head{margin-bottom:54px;max-width:760px}
+  .kicker{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--brass);margin-bottom:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .card{padding:36px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
+  .card:hover{background:var(--card)}
+  .no{display:block;font:italic 1.4rem var(--head);color:var(--brass);margin-bottom:26px}
+  .card p{color:var(--muted)}
+
+  .quote{padding:90px 5vw;text-align:center;background:var(--bg2)}
+  .quote blockquote{font:400 clamp(1.8rem,3.6vw,2.9rem)/1.2 var(--head);color:var(--navy);max-width:980px;margin:0 auto 20px}
+  .quote p{color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.12em}
+
+  .split{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 34px 22px;box-shadow:0 20px 40px rgba(20,37,61,.06)}
+  .row{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .row i{flex:1;border-bottom:1px dotted rgba(20,37,61,.3);transform:translateY(-4px)}
+  .row b{white-space:nowrap;font-weight:600;color:var(--navy)}
+  .pnote{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.2)}
+  .steps li{padding:30px 26px 10px 0}
+  .num{display:block;font:italic 3rem/1 var(--head);color:#c9a66b;margin-bottom:18px}
+  .steps p{color:#b9c3d1}
+
+  .faq details{border-bottom:1px solid var(--line);padding:24px 0}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font:400 clamp(1.35rem,2.3vw,1.7rem)/1.25 var(--head);color:var(--navy)}
+  .faq summary::-webkit-details-marker{display:none}
+  .plus{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);position:relative;transition:.3s}
+  .plus::before,.plus::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:var(--navy);transform:translate(-50%,-50%)}
+  .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:.3s}
+  details[open] .plus{background:var(--navy)}
+  details[open] .plus::before,details[open] .plus::after{background:#fff}
+  details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+  .faq p{color:var(--muted);margin-top:12px;max-width:700px}
+
+  .contact{max-width:1400px;margin:40px auto 30px;padding:70px 4vw;border-radius:6px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1.05fr;gap:60px;width:calc(100% - 6vw)}
+  .bigphone{display:inline-block;font:400 clamp(2.6rem,5.5vw,4rem)/1.1 var(--head);margin:24px 0 18px;white-space:nowrap;color:var(--navy)}
+  .cinfo{list-style:none;margin-bottom:24px}
+  .cinfo li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cinfo span{width:110px;flex-shrink:0;color:var(--muted);font-size:.9rem}
+  .map{width:100%;height:220px;border:1px solid var(--line);border-radius:4px;filter:grayscale(.8) contrast(.95)}
+  .form{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:30px;display:grid;gap:12px;align-content:start}
+  .flabel{font-weight:600;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  .chip input{position:absolute;opacity:0}
+  .chip span{display:inline-block;padding:8px 14px;border-radius:3px;border:1px solid var(--line);background:var(--card);font-size:.88rem;font-weight:500;cursor:pointer;transition:.15s}
+  .chip input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip input:focus-visible+span{outline:2px solid var(--brass)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fl{position:relative;display:block}
+  .fl input,.fl textarea{width:100%;font:inherit;padding:24px 14px 9px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);resize:vertical;min-height:58px}
+  .fl span{position:absolute;left:15px;top:17px;color:var(--muted);transition:.2s;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 28px)}
+  .fl input:focus+span,.fl input:not(:placeholder-shown)+span,.fl textarea:focus+span,.fl textarea:not(:placeholder-shown)+span{top:6px;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--brass)}
+  .fl input:focus,.fl textarea:focus{outline:0;border-color:var(--navy)}
+  .note{font-size:.85rem;color:var(--muted);text-align:center}
+
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:30px 5vw 40px;color:var(--muted);font-size:.88rem;max-width:1400px;margin:0 auto}
+  .fab{display:none}
+
+  @media (max-width:1000px){
+    .links{display:none}
+    .hero{grid-template-columns:1fr;padding-top:44px;gap:48px}
+    .hero-art{height:420px}
+    .grid,.split{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .split{gap:40px}
+    .sec{padding:80px 5vw}
+    .contact{grid-template-columns:1fr;padding:44px 6vw;gap:40px;width:calc(100% - 8vw)}
+    .price{padding:8px 20px 18px}
+    .fab{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;text-align:center;background:var(--navy);color:#fff;font-weight:600;padding:16px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .foot{padding-bottom:100px}
+  }
+  @media (max-width:560px){
+    .nav .btn.sm{display:none}
+    .bt small{display:none}
+    .two,.steps{grid-template-columns:1fr}
+    .row{flex-wrap:wrap}
+    .row i{display:none}
+    .row b{margin-left:auto}
+    .stamp{right:-8px}
+  }
+</style>
